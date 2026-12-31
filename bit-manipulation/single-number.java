@@ -1,16 +1,9 @@
 class Solution {
     public int singleNumber(int[] nums) {
-        HashSet<Integer> set = new HashSet<>();
+        int temp = 0;
         for(int num : nums){
-            if(set.contains(num)){
-                set.remove(num);
-            }else{
-            set.add(num);
-            }
+            temp = temp^num;
         }
-        for(int num : set){
-            return num;
-        }
-        return -1;
+        return temp;
     }
 }
